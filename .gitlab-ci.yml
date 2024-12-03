@@ -1,0 +1,8 @@
+stages:
+  - build
+
+build:
+  stage: build
+  script:
+    - apt-get update && apt-get install -y build-essential libusb-1.0-0-dev pkg-config
+    - make quadcastrgb
