@@ -1,4 +1,5 @@
 # QuadcastRGB
+(forked from [https://gitlab.com/Ors1mer/QuadcastRGB](https://gitlab.com/Ors1mer/QuadcastRGB))
 # About
 The program (or driver, if you wish) allows setting the RGB lights of HyperX
 *Quadcast S and Duocast* just like NGenuity does. It is supposed to work on all
