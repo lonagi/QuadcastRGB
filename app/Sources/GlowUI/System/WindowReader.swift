@@ -11,6 +11,8 @@ struct WindowReader: NSViewRepresentable {
 
     final class ReaderView: NSView {
         var onChange: ((Bool, Bool) -> Void)?
+        var appIsHidden: () -> Bool = { NSApplication.shared.isHidden }
+        private var isOpen = false
 
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
@@ -28,13 +30,16 @@ struct WindowReader: NSViewRepresentable {
 
         @objc private func windowChanged() {
             guard let window else { return }
-            report(isOpen: window.isVisible || window.isMiniaturized, isVisible: window.occlusionState.contains(.visible))
+            // Command-H takes every window off the screen without closing it, so what was open before still is.
+            let isOpen = window.isVisible || window.isMiniaturized || (appIsHidden() && self.isOpen)
+            report(isOpen: isOpen, isVisible: window.occlusionState.contains(.visible))
         }
 
         @objc private func windowWillClose() { report(isOpen: false, isVisible: false) }
 
         /// Later, because the model must not change while SwiftUI builds its views.
         private func report(isOpen: Bool, isVisible: Bool) {
+            self.isOpen = isOpen
             Task { onChange?(isOpen, isVisible) }
         }
     }

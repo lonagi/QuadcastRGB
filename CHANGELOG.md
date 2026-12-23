@@ -2,6 +2,10 @@
 
 What is new in QuadCast Light, written for people who use it. Newest version first.
 
+## 2.0.2
+
+- With "Keep in the Dock" off, Command-H no longer takes QuadCast Light out of the Dock and Command-Tab while its window is open.
+
 ## 2.0.1
 
 - QuadCast Light can work without any icon: turn off both "Show in the menu bar" and "Keep in the Dock" in the settings. To open the window, start the app again from Applications or Spotlight. To quit, open the window and press Command-Q.
