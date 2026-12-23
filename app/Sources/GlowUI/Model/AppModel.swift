@@ -391,10 +391,6 @@ public final class AppModel {
         if settings.pushToTalkIsOn != old.pushToTalkIsOn { updatePushToTalk() }
         if settings.shortcuts != old.shortcuts || settings.pushToTalkIsOn != old.pushToTalkIsOn { registerShortcuts() }
         if settings.keepsDockIcon != old.keepsDockIcon { updateDockIcon() }
-        // macOS lets people drag the icon out of the menu bar. Without any icon there is no way back into the app.
-        if !settings.showsMenuBarIcon, !settings.keepsDockIcon {
-            if old.showsMenuBarIcon { settings.keepsDockIcon = true } else { settings.showsMenuBarIcon = true }
-        }
     }
 
     func mainWindowChanged(isOpen: Bool, isVisible: Bool) {

@@ -2,6 +2,11 @@
 
 What is new in QuadCast Light, written for people who use it. Newest version first.
 
+## 2.0.1
+
+- QuadCast Light can work without any icon: turn off both "Show in the menu bar" and "Keep in the Dock" in the settings. To open the window, start the app again from Applications or Spotlight. To quit, open the window and press Command-Q.
+- When it opens at login, the window stays closed.
+
 ## 2.0.0
 
 The first version of the Mac app. It starts at 2.0.0 because the 1.x versions in this repository belong to the command line driver.

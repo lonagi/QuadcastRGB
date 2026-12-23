@@ -57,6 +57,8 @@ HyperX makes its light software, NGenuity, for Windows only. On a Mac the QuadCa
 
 Mute, scenes and gain live in the menu bar. Close the window and forget about it.
 
+No room in the Dock? Turn off "Keep in the Dock" in the settings, and the icon is there only while the window is open.
+
 For Stream Deck, Shortcuts and scripts there are links:
 
 | Link | What it does |
@@ -119,6 +121,24 @@ If it comes back, at once or after a restart, a login script starts it. If QuadC
 <br>
 
 QuadCast Light does not save the light in the mic, it keeps sending it. Closing the window is fine, only quitting stops it. Turn on "Open at login" in the settings and let QuadCast Light live in the menu bar. With a still light it uses next to no processor time.
+
+</details>
+
+<details>
+<summary><b>There is no icon. How do I open or quit QuadCast Light?</b></summary>
+
+<br>
+
+With "Show in the menu bar" and "Keep in the Dock" both off, it works without an icon. Start QuadCast Light again from Applications or Spotlight and the window opens. To quit, press Command-Q while the window is open.
+
+</details>
+
+<details>
+<summary><b>The icon stays in the Dock after I close the window</b></summary>
+
+<br>
+
+The yellow button only minimises the window, use the red one. If the icon still stays, macOS is showing it as a recent app. Turn off "Show suggested and recent apps in Dock" in System Settings under Desktop & Dock.
 
 </details>
 

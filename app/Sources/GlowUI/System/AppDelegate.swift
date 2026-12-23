@@ -43,7 +43,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } onUserChange: { [model] in
             model.userChanged(isInFront: $0)
         }
-        if wasOpenedAtLogin, model.settings.showsMenuBarIcon { mainWindow?.close() }
+        if wasOpenedAtLogin {
+            mainWindow?.close()
+            // Closed before it was ever drawn, so its WindowReader has nothing to report.
+            model.mainWindowChanged(isOpen: false, isVisible: false)
+        }
     }
 
     func applicationDidBecomeActive(_ notification: Notification) { model.refreshSystemState() }

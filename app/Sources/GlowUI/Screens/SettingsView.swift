@@ -35,10 +35,8 @@ struct SettingsView: View {
                     }
                 }
                 GlowSwitch(.ui("settings.menuBar"), detail: .ui("settings.menuBar.detail"), isOn: $model.settings.showsMenuBarIcon)
-                    .disabled(!model.settings.keepsDockIcon)
                 GlowSwitch(.ui("settings.dock"), detail: .ui("settings.dock.detail"), isOn: $model.settings.keepsDockIcon)
-                    .disabled(!model.settings.showsMenuBarIcon)
-                hint(.ui("settings.oneStays"))
+                hint(.ui("settings.noIcon"))
             }
         }
     }

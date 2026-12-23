@@ -182,14 +182,14 @@
 /* Settings */
 "settings.title" = "Настройки";
 "settings.login" = "Открывать при входе в систему";
-"settings.login.detail" = "QuadCast Light запустится в строке меню, и подсветка будет сразу такой, как надо.";
+"settings.login.detail" = "QuadCast Light запустится без окна, и подсветка будет сразу такой, как надо.";
 "settings.login.approval" = "Остался один шаг";
 "settings.login.approval.detail" = "macOS просит разрешить QuadCast Light в Системных настройках, в разделе объектов входа.";
 "settings.menuBar" = "Показывать в строке меню";
 "settings.menuBar.detail" = "Микрофон, сцены и усиление всегда под рукой.";
 "settings.dock" = "Оставлять в Dock";
-"settings.dock.detail" = "Если выключить, значок пропадёт из Dock вместе с окном, а QuadCast Light останется в строке меню.";
-"settings.oneStays" = "Одно из двух всегда остаётся включённым, чтобы QuadCast Light можно было открыть.";
+"settings.dock.detail" = "Если выключить, значок будет в Dock, только пока открыто окно.";
+"settings.noIcon" = "Если выключить и то и другое, QuadCast Light будет работать без значка. Чтобы открыть окно, запустите QuadCast Light ещё раз из Программ или через Spotlight. Чтобы выйти, откройте окно и нажмите Command-Q.";
 "settings.shortcuts" = "Сочетания клавиш";
 "settings.shortcuts.detail" = "Работают в любой программе.";
 "settings.pushToTalk.off" = "Клавиша заработает, когда на вкладке «Звук» включён режим «Говорить по нажатию».";

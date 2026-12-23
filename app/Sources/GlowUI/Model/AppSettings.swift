@@ -13,8 +13,9 @@ struct AppSettings: Equatable, Sendable {
     var pushToTalkIsOn = false
     /// Whether the mic was muted before push to talk took over. Saved, so a crash cannot leave the mic muted for good.
     var mutedBeforePushToTalk: Bool?
+    /// Without this and the Dock icon the app is still there: a second start brings the window back.
     var showsMenuBarIcon = true
-    /// false: the app is in the Dock only while a window is open.
+    /// false: the app is in the Dock only while its window is open.
     var keepsDockIcon = true
     var shortcuts: [ShortcutAction: KeyShortcut] = [:]
 }
@@ -42,7 +43,6 @@ extension AppSettings: Codable {
                 shortcuts[action] = shortcut
             }
         }
-        if !showsMenuBarIcon, !keepsDockIcon { showsMenuBarIcon = true }
         if shortcuts[.pushToTalk] == nil { pushToTalkIsOn = false }
     }
 

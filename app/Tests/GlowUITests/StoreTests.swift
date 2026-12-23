@@ -106,7 +106,7 @@ final class StoreTests {
         #expect(settings.lightIsOn)
         #expect(settings.lockedGain == 1)
         #expect(settings.keepsDefaultInput)
-        #expect(settings.showsMenuBarIcon, "one way to reach the app has to stay")
+        #expect(!settings.showsMenuBarIcon && !settings.keepsDockIcon, "no icon at all is a choice, not a mistake")
         #expect(settings.shortcuts.isEmpty, "a letter without modifiers would break typing")
         #expect(!settings.pushToTalkIsOn, "without a key the mic could never be opened")
     }

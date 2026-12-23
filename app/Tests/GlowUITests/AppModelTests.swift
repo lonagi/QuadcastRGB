@@ -338,12 +338,17 @@ struct AppModelTests {
         #expect(mic.mutes == [true], "only once")
     }
 
-    @Test func oneIconAlwaysStays() {
-        model.settings.keepsDockIcon = false
+    @Test func worksWithoutAnyIcon() {
+        var icons: [Bool] = []
+        let system = SystemServices.demo { icons.append($0) }
+        let model = AppModel(driver: driver, audio: mic, store: Store(folder: nil), system: system, version: AppVersion("1.0")!)
+        model.start()
         model.settings.showsMenuBarIcon = false
-        #expect(model.settings.keepsDockIcon, "the icon was dragged out of the menu bar")
         model.settings.keepsDockIcon = false
-        #expect(model.settings.showsMenuBarIcon)
+        #expect(!model.settings.showsMenuBarIcon && !model.settings.keepsDockIcon)
+        #expect(icons.last == false)
+        model.prepareToShowWindow()
+        #expect(icons.last == true, "without it the window would open behind the others")
     }
 
     @Test func ownScenesAreDeletedOnlyAfterAQuestion() {

@@ -182,14 +182,14 @@
 /* Settings */
 "settings.title" = "Settings";
 "settings.login" = "Open at login";
-"settings.login.detail" = "QuadCast Light starts in the menu bar and your light is there from the beginning.";
+"settings.login.detail" = "QuadCast Light starts without a window and your light is there from the beginning.";
 "settings.login.approval" = "One more step";
 "settings.login.approval.detail" = "macOS wants you to allow QuadCast Light under Login Items in System Settings.";
 "settings.menuBar" = "Show in the menu bar";
 "settings.menuBar.detail" = "Mute, scenes and gain, always one click away.";
 "settings.dock" = "Keep in the Dock";
-"settings.dock.detail" = "When off, the Dock icon goes away with the window and QuadCast Light lives in the menu bar.";
-"settings.oneStays" = "One of the two always stays on, so that you can open QuadCast Light.";
+"settings.dock.detail" = "When off, the icon is in the Dock only while the window is open.";
+"settings.noIcon" = "With both off, QuadCast Light works without an icon. To open the window, start QuadCast Light again from Applications or Spotlight. To quit, open the window and press Command-Q.";
 "settings.shortcuts" = "Shortcuts";
 "settings.shortcuts.detail" = "They work in every app.";
 "settings.pushToTalk.off" = "This key works after you turn on push to talk on the Sound tab.";
