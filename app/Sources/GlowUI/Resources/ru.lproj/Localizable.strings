@@ -1,0 +1,220 @@
+/* Main window */
+"tabs.title" = "Разделы";
+"tab.light" = "Свет";
+"tab.reactions" = "Реакции";
+"tab.sound" = "Звук";
+"mic.none" = "Микрофона нет";
+
+/* State of the light */
+"status.live" = "Подсветка включена";
+"status.connecting" = "Подключение";
+"status.noMic" = "Нужно подключить QuadCast S";
+"status.lightMissing" = "Подсветка микрофона не найдена";
+"status.busy" = "Подсветкой управляет другая программа";
+"status.failed" = "Подсветка не отвечает";
+"status.trial" = "Показан свет, который сейчас настраивается";
+"status.off" = "Подсветка выключена";
+"status.screenAsleep" = "Экран спит, подсветка выключена";
+"status.muted" = "Микрофон выключен";
+"status.onAir" = "В эфире";
+
+/* Problems */
+"problem.noMic" = "QuadCast Light сделан для HyperX QuadCast S. DuoCast тоже должен работать, но его ещё никто не проверял. Сцены можно готовить и без микрофона: они появятся на нём сразу после подключения.";
+"problem.lightMissing" = "Стоит отключить микрофон и подключить снова, лучше прямо в Mac. Если не помогло, у этой модели может быть подсветка, которую QuadCast Light пока не знает.";
+"problem.busy" = "Подсветку может держать только одна программа. Обычно это quadcastrgb, утилита для командной строки. Окна у неё нет: нужно открыть «Мониторинг системы», найти quadcastrgb, завершить всё, что найдётся, и попробовать ещё раз.";
+"problem.busy.script" = "Это фоновый скрипт quadcastrgb, который был установлен раньше. Нужно удалить его файл, выйти из системы, войти снова и попробовать ещё раз.";
+"problem.busy.script.show" = "Показать файл";
+"problem.failed %@" = "Стоит отключить микрофон, подключить снова и попробовать ещё раз. Подробности: %@";
+"problem.usbError %@" = "ошибка USB %@.";
+"problem.retry" = "Попробовать снова";
+
+/* Scenes */
+"scenes.title" = "Сцены";
+"scene.name" = "Название сцены";
+"scene.actions" = "Действия со сценой";
+"scene.rename" = "Переименовать";
+"scene.duplicate" = "Дублировать";
+"scene.restore" = "Вернуть исходный вид";
+"scene.delete" = "Удалить";
+"scene.delete.title %@" = "Удалить сцену «%@»?";
+"scene.delete.detail" = "Вернуть её будет нельзя.";
+"scene.delete.cancel" = "Отменить";
+"scene.bringBack" = "Вернуть удалённые встроенные сцены";
+"scene.saveAsNew" = "Новая сцена";
+"scene.saveAsNew.help" = "Сохранить этот свет как новую сцену";
+"scene.studioRed" = "Студия";
+"scene.tungsten" = "Лампа";
+"scene.deepWater" = "Глубина";
+"scene.northernLights" = "Сияние";
+"scene.campfire" = "Костёр";
+"scene.storm" = "Гроза";
+"scene.rainbow" = "Радуга";
+"scene.voiceMeter" = "Голос";
+"reaction.muted.title" = "Сейчас горит свет выключенного микрофона";
+"reaction.muted" = "Сцена вернётся, когда микрофон снова включится. Этот свет настраивается в разделе «Реакции».";
+"reaction.onAir.title" = "Сейчас горит свет эфира";
+"reaction.onAir" = "Сцена вернётся, когда микрофон никто не будет слушать. Этот свет настраивается в разделе «Реакции».";
+"demo.sceneName" = "Пятничный стрим";
+"page.cover" = "Подсветка и звук HyperX QuadCast S на Mac";
+"page.download" = "Скачать для Mac";
+"page.state.scene" = "Ваш свет";
+"page.state.scene.detail" = "Любая сцена на выбор";
+"page.state.onAir" = "Вы в эфире";
+"page.state.onAir.detail" = "Программа слушает микрофон";
+"page.state.muted" = "Микрофон выключен";
+"page.state.muted.detail" = "Вас никто не слышит";
+
+/* Light editor */
+"light.power" = "Подсветка";
+"light.brightness" = "Яркость";
+"light.speed" = "Скорость";
+"zones.title" = "Какая половина настраивается";
+"zones.linked" = "Обе половины одинаковые";
+"zones.top" = "Верх";
+"zones.bottom" = "Низ";
+"effects.title" = "Эффекты";
+"effect.solid" = "Ровный";
+"effect.breathe" = "Дыхание";
+"effect.blink" = "Мигание";
+"effect.cycle" = "Перелив";
+"effect.wave" = "Волна";
+"effect.lightning" = "Молния";
+"effect.candle" = "Свеча";
+"effect.aurora" = "Сияние";
+"effect.voice" = "Голос";
+"colors.title" = "Цвета";
+"colors.voice" = "Цвета, от тихого к громкому";
+"colors.add" = "Добавить цвет";
+"colors.remove" = "Убрать этот цвет";
+"colors.moveLeft" = "Сдвинуть влево";
+"colors.moveRight" = "Сдвинуть вправо";
+"colors.edit %lld" = "Цвет %lld";
+"voice.permission.title" = "Подсветке нужно слышать голос";
+"voice.permission" = "Этот эффект следует за громкостью голоса. Ничего не записывается, звук остаётся на этом Mac.";
+
+/* Microphone permission */
+"permission.allow" = "Разрешить микрофон";
+"permission.denied.title" = "Нет доступа к микрофону";
+"permission.denied" = "Его можно разрешить в Системных настройках: Конфиденциальность и безопасность, Микрофон.";
+"permission.openSettings" = "Открыть Системные настройки";
+
+/* Reactions */
+"reactions.muted" = "Когда микрофон выключен";
+"reactions.muted.detail" = "Свет меняется, и сразу видно, что никто ничего не слышит.";
+"reactions.onAir" = "Когда идёт эфир";
+"reactions.onAir.detail" = "Свет меняется, пока другая программа записывает звук с этого микрофона.";
+"reactions.sleep" = "Гасить свет вместе с экраном";
+"reactions.sleep.detail" = "Микрофон темнеет, когда экран засыпает или блокируется.";
+"reactions.order" = "Если в эфире выключить микрофон, будет гореть свет выключенного микрофона.";
+"reactions.edit" = "Настроить свет";
+"reactions.done" = "Готово";
+"reactions.halves %@ %@" = "Верх: %1$@, низ: %2$@";
+"listeners.none" = "Сейчас микрофон никто не слушает";
+"listeners.one %@" = "%@ использует микрофон";
+"listeners.many %@" = "%@ используют микрофон";
+
+/* Mute */
+"mute.live" = "Микрофон включён";
+"mute.live.detail" = "Нажать, чтобы выключить";
+"mute.muted" = "Микрофон выключен";
+"mute.muted.detail" = "Никто не слышит. Нажать, чтобы включить";
+"mute.muted.short" = "Нажать, чтобы включить";
+"mute.pushToTalk %@" = "Говорить, удерживая %@";
+"mute.pushToTalk.live" = "Отпустить клавишу, чтобы выключить";
+"mute.unavailable" = "Выключить нельзя";
+"mute.unavailable.detail" = "macOS не видит у этого микрофона такой кнопки";
+
+/* Sound */
+"sound.level" = "Громкость голоса";
+"sound.gain" = "Усиление";
+"sound.holdGain" = "Держать усиление";
+"sound.holdGain.detail" = "Zoom, Chrome и другие программы больше не сделают микрофон тише.";
+"sound.headphones" = "Наушники в микрофоне";
+"sound.headphones.volume" = "Громкость";
+"sound.monitor" = "Слышать себя";
+"sound.monitor.detail" = "Свой голос звучит в наушниках без задержки.";
+"sound.monitor.level" = "Свой голос";
+"sound.defaultInput" = "Всегда использовать этот микрофон";
+"sound.defaultInput.detail" = "Он останется выбранным, даже если подключить AirPods или другой микрофон.";
+"sound.pushToTalk.detail" = "Микрофон включён, только пока нажата клавиша.";
+"sound.pushToTalk.key" = "Какую клавишу держать";
+"sound.permission.title" = "Видно, насколько громкий голос";
+"sound.permission" = "Индикатору громкости и проверке нужен доступ к микрофону. Звук остаётся на этом Mac и никогда не сохраняется.";
+"verdict.silence" = "Нужно что-нибудь сказать";
+"verdict.tooQuiet" = "Тихо, стоит прибавить усиление";
+"verdict.good" = "Звучит хорошо";
+"verdict.tooLoud" = "Громко, стоит убавить усиление";
+"verdict.muted" = "Микрофон выключен";
+"check.start" = "Проверить микрофон";
+"check.stop" = "Остановить";
+"check.detail" = "Запись на 5 секунд и сразу прослушивание. Ничего не сохраняется.";
+"check.muted" = "Для проверки нужно включить микрофон.";
+"check.recording %lld" = "Можно говорить, осталось %lld с";
+"check.playing" = "Так голос слышат другие";
+"check.failed %@" = "Проверка не удалась: %@";
+"unit.decibels %@" = "%@ дБ";
+
+/* Reasons from the services, in English there */
+"Allow access to the microphone first." = "Сначала нужно разрешить доступ к микрофону.";
+"The microphone is not connected." = "Микрофон не подключён.";
+"The microphone was unplugged." = "Микрофон отключили.";
+"The microphone settings changed. Please try again." = "Настройки микрофона изменились. Стоит попробовать ещё раз.";
+"No sound comes from the microphone." = "С микрофона не приходит звук.";
+"The recording is silent. The microphone may be muted." = "На записи тишина. Возможно, микрофон выключен.";
+"The recording could not be played." = "Запись не удалось проиграть.";
+"Another program is using the light" = "Подсветку использует другая программа.";
+"The light was disconnected" = "Подсветка отключилась.";
+
+/* Shortcuts */
+"shortcut.toggleMute" = "Включить и выключить микрофон";
+"shortcut.pushToTalk" = "Говорить по нажатию";
+"shortcut.toggleLight" = "Включить и выключить подсветку";
+"key.space" = "Пробел";
+"recorder.none" = "Задать сочетание";
+"recorder.recording" = "Нажать клавиши";
+"recorder.remove" = "Убрать сочетание";
+"recorder.needsModifier" = "Нужна ещё Command, Option или Control. F13 - F20 работают и сами.";
+"recorder.usedByEveryApp" = "Это сочетание нужно всем программам. Лучше выбрать другое.";
+"recorder.usedBySystem" = "Это сочетание занято системой. Лучше выбрать другое.";
+"recorder.usedBy %@" = "Уже занято: %@";
+"recorder.refused" = "macOS не приняла это сочетание. Лучше выбрать другое.";
+
+/* Settings */
+"settings.title" = "Настройки";
+"settings.login" = "Открывать при входе в систему";
+"settings.login.detail" = "QuadCast Light запустится в строке меню, и подсветка будет сразу такой, как надо.";
+"settings.login.approval" = "Остался один шаг";
+"settings.login.approval.detail" = "macOS просит разрешить QuadCast Light в Системных настройках, в разделе объектов входа.";
+"settings.menuBar" = "Показывать в строке меню";
+"settings.menuBar.detail" = "Микрофон, сцены и усиление всегда под рукой.";
+"settings.dock" = "Оставлять в Dock";
+"settings.dock.detail" = "Если выключить, значок пропадёт из Dock вместе с окном, а QuadCast Light останется в строке меню.";
+"settings.oneStays" = "Одно из двух всегда остаётся включённым, чтобы QuadCast Light можно было открыть.";
+"settings.shortcuts" = "Сочетания клавиш";
+"settings.shortcuts.detail" = "Работают в любой программе.";
+"settings.pushToTalk.off" = "Клавиша заработает, когда на вкладке «Звук» включён режим «Говорить по нажатию».";
+"settings.version %@" = "QuadCast Light %@";
+"updates.detail" = "QuadCast Light выходит в интернет только по этой кнопке.";
+"updates.check" = "Проверить обновления";
+"updates.checking" = "Запрос к GitHub";
+"updates.upToDate" = "Это последняя версия.";
+"updates.failed" = "GitHub не ответил. Можно попробовать позже.";
+"updates.available %@" = "Вышла версия %@.";
+"updates.download" = "Открыть страницу загрузки";
+"about.licence" = "Свободная программа с открытым кодом, лицензия GPL-2.0.";
+"about.credit" = "USB-протокол подсветки взят из quadcastrgb, автор Ors1mer.";
+"about.unofficial" = "Не связана с HyperX и HP.";
+"about.source" = "QuadCast Light на GitHub";
+
+/* Menus */
+"menu.about" = "О программе QuadCast Light";
+"menu.mic" = "Микрофон";
+"menu.mute" = "Выключить микрофон";
+"menu.unmute" = "Включить микрофон";
+"menu.lightOn" = "Включить подсветку";
+"menu.lightOff" = "Выключить подсветку";
+"menu.open" = "Открыть окно";
+"menu.quit" = "Завершить";
+"menu.icon.live" = "QuadCast Light: микрофон включён";
+"menu.icon.muted" = "QuadCast Light: микрофон выключен";
+"menu.icon.noMic" = "QuadCast Light: микрофона нет";

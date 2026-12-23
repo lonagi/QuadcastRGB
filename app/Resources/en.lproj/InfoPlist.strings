@@ -1,0 +1,3 @@
+/* Shown by macOS when the app asks to use the microphone. */
+"NSMicrophoneUsageDescription" = "QuadCast Light listens to show how loud you are, to light the mic with your voice and to play back a mic check. The sound stays on this Mac and is never saved.";
+"NSHumanReadableCopyright" = "Copyright 2026 QuadCast Light contributors, based on quadcastrgb, Copyright 2022-2024 Ors1mer. Free software, GPL-2.0-only. Not affiliated with HyperX or HP.";

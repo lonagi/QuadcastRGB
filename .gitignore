@@ -1,3 +1,11 @@
 temp/
 
 deps.mk # auto created by Makefile
+
+# QuadCast Light app
+.DS_Store
+.build/
+.swiftpm/
+xcuserdata/
+app/dist/
+app/release/

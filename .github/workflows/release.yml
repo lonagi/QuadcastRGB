@@ -1,0 +1,140 @@
+name: Release
+
+# Pushing a tag such as v2.0.0 builds that version and puts it into a draft release.
+# Nobody sees the draft until it is published by hand. docs/RELEASING.md has the details.
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  build:
+    name: Test, build and sign
+    runs-on: macos-26
+    timeout-minutes: 90
+    environment: release
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: app
+    env:
+      CAN_SIGN: ${{ secrets.DEVELOPER_ID_P12_BASE64 != '' && secrets.DEVELOPER_ID_P12_PASSWORD != '' && secrets.NOTARY_KEY_P8_BASE64 != '' && secrets.NOTARY_KEY_ID != '' && secrets.NOTARY_ISSUER_ID != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the build number is the number of commits
+          persist-credentials: false
+
+      - name: Check that the tag, the version and the changelog agree
+        run: |
+          version="$(cat Resources/VERSION)"
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but Resources/VERSION says $version"
+            exit 1
+          fi
+          scripts/release-notes.sh "$version"
+
+      - name: Test
+        run: swift test
+
+      - name: Unlock the signing certificate
+        if: env.CAN_SIGN == 'true'
+        env:
+          P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          P8_BASE64: ${{ secrets.NOTARY_KEY_P8_BASE64 }}
+          KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          umask 077
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(openssl rand -hex 24)"
+          echo "::add-mask::$password"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 7200 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+
+          printf '%s' "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db # codesign looks only in listed keychains
+
+          printf '%s' "$P8_BASE64" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+          xcrun notarytool store-credentials quadcastlight --keychain "$keychain" \
+            --key "$RUNNER_TEMP/notary.p8" --key-id "$KEY_ID" --issuer "$ISSUER_ID"
+          rm "$RUNNER_TEMP/notary.p8"
+
+          identity="$(security find-identity -v -p codesigning "$keychain" | sed -n 's/.*"\(Developer ID Application: .*\)"$/\1/p' | head -n 1)"
+          if [[ -z "$identity" ]]; then
+            echo "::error::The .p12 file holds no valid Developer ID Application certificate"
+            exit 1
+          fi
+          {
+            echo "SIGN_IDENTITY=$identity"
+            echo "NOTARY_PROFILE=quadcastlight"
+            echo "NOTARY_KEYCHAIN=$keychain"
+          } >> "$GITHUB_ENV"
+
+      - name: Build and package
+        run: scripts/package.sh dist
+
+      - name: Remove the signing certificate
+        if: always() && env.CAN_SIGN == 'true'
+        run: |
+          rm -f "$RUNNER_TEMP/certificate.p12" "$RUNNER_TEMP/notary.p8"
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" || true
+
+      - name: Collect the files
+        run: |
+          mkdir release
+          mv dist/QuadCast-Light-* release/
+          version="$(cat Resources/VERSION)"
+          if [[ "$CAN_SIGN" == true ]]; then
+            echo "HyperX QuadCast Light $version, unofficial macOS port" > release/title.txt
+            scripts/release-notes.sh "$version" > release/notes.md
+          else
+            echo "::warning::The signing secrets are missing or incomplete, so this build is unsigned"
+            echo "HyperX QuadCast Light $version, unofficial macOS port" > release/title.txt
+            scripts/release-notes.sh "$version" --unsigned > release/notes.md
+          fi
+          ls -l release
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: app/release/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  draft:
+    name: Make a draft release
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # The only job that may write to the repository. It runs no code from it.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::error::A release for $TAG exists already and was left as it is. If it is an old draft, delete it (gh release delete $TAG) and choose Re-run failed jobs. If you made it on your own Mac, ignore this error"
+            exit 1
+          fi
+          gh release create "$TAG" --draft --verify-tag \
+            --title "$(cat release/title.txt)" --notes-file release/notes.md release/QuadCast-Light-*

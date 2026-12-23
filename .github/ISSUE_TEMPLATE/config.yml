@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Command line driver by Ors1mer
+    url: https://gitlab.com/Ors1mer/QuadcastRGB
+    about: Problems with quadcastrgb on Linux belong to the original project.

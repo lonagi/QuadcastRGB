@@ -1,0 +1,220 @@
+/* Main window */
+"tabs.title" = "Sections";
+"tab.light" = "Light";
+"tab.reactions" = "Reactions";
+"tab.sound" = "Sound";
+"mic.none" = "No microphone";
+
+/* State of the light */
+"status.live" = "The light is on";
+"status.connecting" = "Connecting";
+"status.noMic" = "Plug in your QuadCast S";
+"status.lightMissing" = "The light of the mic is not found";
+"status.busy" = "Another app is controlling the light";
+"status.failed" = "The light does not answer";
+"status.trial" = "Showing the light you are editing";
+"status.off" = "The light is off";
+"status.screenAsleep" = "The light is off while the screen sleeps";
+"status.muted" = "Muted";
+"status.onAir" = "On air";
+
+/* Problems */
+"problem.noMic" = "QuadCast Light is made for the HyperX QuadCast S. The DuoCast should work too, but nobody has tried it yet. You can prepare scenes without the mic, they show up as soon as it is connected.";
+"problem.lightMissing" = "Unplug the mic and plug it in again, straight into the Mac if you can. If that does not help, this model may use a light QuadCast Light does not know yet.";
+"problem.busy" = "Only one program can hold the light at a time. The usual reason is quadcastrgb, the command line tool. It has no window: open Activity Monitor, search for quadcastrgb and stop everything it finds. Then try again.";
+"problem.busy.script" = "It is the quadcastrgb background script you installed earlier. Delete its file, log out and back in, then try again.";
+"problem.busy.script.show" = "Show the file";
+"problem.failed %@" = "Unplug the mic and plug it in again, then try once more. Details: %@";
+"problem.usbError %@" = "USB error %@.";
+"problem.retry" = "Try again";
+
+/* Scenes */
+"scenes.title" = "Scenes";
+"scene.name" = "Scene name";
+"scene.actions" = "Scene actions";
+"scene.rename" = "Rename";
+"scene.duplicate" = "Duplicate";
+"scene.restore" = "Restore original";
+"scene.delete" = "Delete";
+"scene.delete.title %@" = "Delete \"%@\"?";
+"scene.delete.detail" = "This cannot be undone.";
+"scene.delete.cancel" = "Cancel";
+"scene.bringBack" = "Bring back deleted built-in scenes";
+"scene.saveAsNew" = "Save as new";
+"scene.saveAsNew.help" = "Save this light as a new scene";
+"scene.studioRed" = "Studio red";
+"scene.tungsten" = "Tungsten";
+"scene.deepWater" = "Deep water";
+"scene.northernLights" = "Northern lights";
+"scene.campfire" = "Campfire";
+"scene.storm" = "Storm";
+"scene.rainbow" = "Rainbow";
+"scene.voiceMeter" = "Voice meter";
+"reaction.muted.title" = "The mic shows the muted light";
+"reaction.muted" = "Your scene comes back when you unmute. You can change this light under Reactions.";
+"reaction.onAir.title" = "The mic shows the on air light";
+"reaction.onAir" = "Your scene comes back when no app records from the mic. You can change this light under Reactions.";
+"demo.sceneName" = "Friday stream";
+"page.cover" = "Light and sound control for the HyperX QuadCast S on a Mac";
+"page.download" = "Download for Mac";
+"page.state.scene" = "Your light";
+"page.state.scene.detail" = "Any scene you like";
+"page.state.onAir" = "On air";
+"page.state.onAir.detail" = "Another app is listening";
+"page.state.muted" = "Muted";
+"page.state.muted.detail" = "Nobody hears you";
+
+/* Light editor */
+"light.power" = "Light";
+"light.brightness" = "Brightness";
+"light.speed" = "Speed";
+"zones.title" = "Half to edit";
+"zones.linked" = "Same light on both halves";
+"zones.top" = "Top";
+"zones.bottom" = "Bottom";
+"effects.title" = "Effects";
+"effect.solid" = "Solid";
+"effect.breathe" = "Breathe";
+"effect.blink" = "Blink";
+"effect.cycle" = "Cycle";
+"effect.wave" = "Wave";
+"effect.lightning" = "Lightning";
+"effect.candle" = "Candle";
+"effect.aurora" = "Aurora";
+"effect.voice" = "Voice";
+"colors.title" = "Colours";
+"colors.voice" = "Colours, from quiet to loud";
+"colors.add" = "Add a colour";
+"colors.remove" = "Remove this colour";
+"colors.moveLeft" = "Move left";
+"colors.moveRight" = "Move right";
+"colors.edit %lld" = "Colour %lld";
+"voice.permission.title" = "The light needs to hear you";
+"voice.permission" = "This effect follows how loud you speak. Nothing is recorded, and the sound stays on this Mac.";
+
+/* Microphone permission */
+"permission.allow" = "Allow the microphone";
+"permission.denied.title" = "No access to the microphone";
+"permission.denied" = "You can allow it in System Settings, Privacy & Security, Microphone.";
+"permission.openSettings" = "Open System Settings";
+
+/* Reactions */
+"reactions.muted" = "When the mic is muted";
+"reactions.muted.detail" = "The light changes, so you see at a glance that nobody hears you.";
+"reactions.onAir" = "When you are on air";
+"reactions.onAir.detail" = "The light changes while another app records from this mic.";
+"reactions.sleep" = "Light off with the screen";
+"reactions.sleep.detail" = "The mic goes dark when the display sleeps or the screen is locked.";
+"reactions.order" = "If you are muted while on air, the muted light wins.";
+"reactions.edit" = "Change light";
+"reactions.done" = "Done";
+"reactions.halves %@ %@" = "Top: %1$@, bottom: %2$@";
+"listeners.none" = "No app is using the mic right now";
+"listeners.one %@" = "%@ is using the mic";
+"listeners.many %@" = "%@ are using the mic";
+
+/* Mute */
+"mute.live" = "The mic is on";
+"mute.live.detail" = "Click to mute";
+"mute.muted" = "Muted";
+"mute.muted.detail" = "Nobody hears you. Click to unmute";
+"mute.muted.short" = "Click to unmute";
+"mute.pushToTalk %@" = "Hold %@ to talk";
+"mute.pushToTalk.live" = "Release the key to mute";
+"mute.unavailable" = "No mute control";
+"mute.unavailable.detail" = "macOS shows no mute for this mic";
+
+/* Sound */
+"sound.level" = "Your level";
+"sound.gain" = "Gain";
+"sound.holdGain" = "Keep the gain here";
+"sound.holdGain.detail" = "Stops Zoom, Chrome and others from turning your mic down.";
+"sound.headphones" = "Headphones in the mic";
+"sound.headphones.volume" = "Volume";
+"sound.monitor" = "Hear yourself";
+"sound.monitor.detail" = "Plays your voice in the headphones without delay.";
+"sound.monitor.level" = "Your voice";
+"sound.defaultInput" = "Always use this mic on the Mac";
+"sound.defaultInput.detail" = "It stays selected when AirPods or another mic connect.";
+"sound.pushToTalk.detail" = "The mic is muted until you hold the key.";
+"sound.pushToTalk.key" = "Key to hold";
+"sound.permission.title" = "See how loud you are";
+"sound.permission" = "The level meter and the mic check need the microphone. The sound stays on this Mac and is never saved.";
+"verdict.silence" = "Say something";
+"verdict.tooQuiet" = "Too quiet, turn the gain up";
+"verdict.good" = "Sounds good";
+"verdict.tooLoud" = "Too loud, turn the gain down";
+"verdict.muted" = "Muted";
+"check.start" = "Check the mic";
+"check.stop" = "Stop";
+"check.detail" = "Records 5 seconds and plays them back. Nothing is saved.";
+"check.muted" = "Unmute the mic to check it.";
+"check.recording %lld" = "Speak now: %lld s left";
+"check.playing" = "This is how others hear you";
+"check.failed %@" = "The check did not work: %@";
+"unit.decibels %@" = "%@ dB";
+
+/* Reasons from the services, in English there */
+"Allow access to the microphone first." = "Allow access to the microphone first.";
+"The microphone is not connected." = "The microphone is not connected.";
+"The microphone was unplugged." = "The microphone was unplugged.";
+"The microphone settings changed. Please try again." = "The microphone settings changed. Please try again.";
+"No sound comes from the microphone." = "No sound comes from the microphone.";
+"The recording is silent. The microphone may be muted." = "The recording is silent. The microphone may be muted.";
+"The recording could not be played." = "The recording could not be played.";
+"Another program is using the light" = "Another program is using the light.";
+"The light was disconnected" = "The light was disconnected.";
+
+/* Shortcuts */
+"shortcut.toggleMute" = "Mute and unmute";
+"shortcut.pushToTalk" = "Push to talk";
+"shortcut.toggleLight" = "Light on and off";
+"key.space" = "Space";
+"recorder.none" = "Set a shortcut";
+"recorder.recording" = "Press the keys";
+"recorder.remove" = "Remove the shortcut";
+"recorder.needsModifier" = "Add Command, Option or Control. F13 to F20 also work alone.";
+"recorder.usedByEveryApp" = "Every app needs this one. Pick another.";
+"recorder.usedBySystem" = "macOS uses this one. Pick another.";
+"recorder.usedBy %@" = "Already used for: %@";
+"recorder.refused" = "macOS did not accept this shortcut. Pick another.";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.login" = "Open at login";
+"settings.login.detail" = "QuadCast Light starts in the menu bar and your light is there from the beginning.";
+"settings.login.approval" = "One more step";
+"settings.login.approval.detail" = "macOS wants you to allow QuadCast Light under Login Items in System Settings.";
+"settings.menuBar" = "Show in the menu bar";
+"settings.menuBar.detail" = "Mute, scenes and gain, always one click away.";
+"settings.dock" = "Keep in the Dock";
+"settings.dock.detail" = "When off, the Dock icon goes away with the window and QuadCast Light lives in the menu bar.";
+"settings.oneStays" = "One of the two always stays on, so that you can open QuadCast Light.";
+"settings.shortcuts" = "Shortcuts";
+"settings.shortcuts.detail" = "They work in every app.";
+"settings.pushToTalk.off" = "This key works after you turn on push to talk on the Sound tab.";
+"settings.version %@" = "QuadCast Light %@";
+"updates.detail" = "QuadCast Light goes online only when you click this button.";
+"updates.check" = "Check for updates";
+"updates.checking" = "Asking GitHub";
+"updates.upToDate" = "This is the newest version.";
+"updates.failed" = "GitHub did not answer. Try again later.";
+"updates.available %@" = "Version %@ is out.";
+"updates.download" = "Open the download page";
+"about.licence" = "Free and open source, licence GPL-2.0.";
+"about.credit" = "The USB protocol of the light comes from quadcastrgb by Ors1mer.";
+"about.unofficial" = "Not affiliated with HyperX or HP.";
+"about.source" = "QuadCast Light on GitHub";
+
+/* Menus */
+"menu.about" = "About QuadCast Light";
+"menu.mic" = "Microphone";
+"menu.mute" = "Mute";
+"menu.unmute" = "Unmute";
+"menu.lightOn" = "Turn the light on";
+"menu.lightOff" = "Turn the light off";
+"menu.open" = "Open window";
+"menu.quit" = "Quit";
+"menu.icon.live" = "QuadCast Light: the mic is on";
+"menu.icon.muted" = "QuadCast Light: muted";
+"menu.icon.noMic" = "QuadCast Light: no microphone";

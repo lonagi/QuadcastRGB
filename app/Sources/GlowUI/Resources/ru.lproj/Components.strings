@@ -1,0 +1,37 @@
+/* The mic drawing */
+"stage" = "Микрофон";
+"zone.top" = "Верхняя половина";
+"zone.bottom" = "Нижняя половина";
+"zone.top.edit" = "Настроить верх";
+"zone.bottom.edit" = "Настроить низ";
+"zone.hint" = "Нажать, чтобы настроить";
+"sensor" = "Сенсор";
+"sensor.mute" = "Выключить микрофон";
+"sensor.unmute" = "Включить микрофон";
+"state.muted" = "Микрофон выключен";
+"gain" = "Усиление";
+"gain.hint" = "Мышью или колёсиком";
+
+/* Colour editor */
+"color.field" = "Оттенок и насыщенность";
+"color.hue" = "Оттенок";
+"color.saturation" = "Насыщенность";
+"color.brightness" = "Яркость";
+"color.hex" = "Цвет в hex";
+"color.hex.error" = "Шесть знаков: 0-9 и A-F";
+"color.suggestions" = "Готовые цвета";
+"color.warmWhite" = "Тёплый белый";
+"color.amber" = "Янтарный";
+"color.red" = "Красный";
+"color.pink" = "Розовый";
+"color.violet" = "Фиолетовый";
+"color.blue" = "Синий";
+"color.cyan" = "Голубой";
+"color.green" = "Зелёный";
+
+/* Level meter */
+"meter" = "Уровень входа";
+"meter.quiet" = "Тихо";
+"meter.good" = "Хорошо";
+"meter.loud" = "Громко";
+"meter.idle" = "Не слушаем";

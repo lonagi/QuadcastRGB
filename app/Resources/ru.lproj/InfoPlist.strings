@@ -1,0 +1,3 @@
+/* macOS показывает этот текст, когда приложение просит доступ к микрофону. */
+"NSMicrophoneUsageDescription" = "QuadCast Light слушает микрофон, чтобы показывать громкость, менять подсветку от голоса и проигрывать проверку звука. Звук остаётся на этом Mac и нигде не сохраняется.";
+"NSHumanReadableCopyright" = "Copyright 2026, участники проекта QuadCast Light, на основе quadcastrgb, Copyright 2022-2024 Ors1mer. Свободная программа, лицензия GPL-2.0-only. Не связана с HyperX и HP.";

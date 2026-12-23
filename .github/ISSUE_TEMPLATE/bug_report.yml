@@ -1,0 +1,70 @@
+name: Something does not work
+description: The light, the sound or the app misbehaves
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did, what you expected and what happened instead. A screenshot helps.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where
+      options:
+        - Light
+        - Sound, gain or mute
+        - Reactions
+        - Menu bar or settings
+        - Installing or opening the app
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: mic
+    attributes:
+      label: Microphone
+      placeholder: HyperX QuadCast S
+    validations:
+      required: true
+  - type: textarea
+    id: usb
+    attributes:
+      label: USB id of the microphone
+      description: |
+        Needed for every problem with the light, because HyperX sold the same mic with different insides.
+        Open the Terminal app, paste this line, press Return and copy what it prints. It leaves out the serial number.
+
+        `system_profiler SPUSBDataType SPUSBHostDataType 2>/dev/null | grep -iE -A 9 'quadcast|duocast' | grep -iE 'quadcast|duocast|vendor id|product id'`
+      render: text
+      placeholder: |
+        HyperX QuadCast S:
+          USB Vendor ID: 0x03f0
+          USB Product ID: 0x048c
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: QuadCast Light version
+      description: In QuadCast Light open Settings, the version is next to Check for updates.
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: macOS version and Mac
+      description: Apple menu, then About This Mac.
+      placeholder: macOS 26.1, MacBook Air M2
+    validations:
+      required: true
+  - type: checkboxes
+    id: other
+    attributes:
+      label: Other programs that can hold the light
+      description: Only one program at a time can control it.
+      options:
+        - label: I also use quadcastrgb or have a script that starts it
